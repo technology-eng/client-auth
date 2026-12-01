@@ -13,7 +13,8 @@ export interface User {
   admin_of: { code: string; name: string; client?: { code: string; name: string } }[]; // projects they administer
   last_login_at: string | null;
 }
-export interface Me { user: User; projects: Project[] }
+export interface Me { user: User; projects: Project[]; embed?: boolean }
+export interface EmbedSession { url: string; project: string; user: { email: string; name: string } }
 export interface AccessRequest {
   id: number;
   project: ProjectRef;

@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import RequireAuth from './components/RequireAuth';
 import LoginPage from './pages/LoginPage';
+import EmbedPage from './pages/EmbedPage';
 import ForgotPage from './pages/ForgotPage';
 import ResetPage from './pages/ResetPage';
 import InvitePage from './pages/InvitePage';
@@ -12,6 +13,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Navigate to="/projects" replace />} />
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/embed" element={<EmbedPage />} />
       <Route path="/forgot" element={<ForgotPage />} />
       <Route path="/reset/:token" element={<ResetPage />} />
       <Route path="/invite/:token" element={<InvitePage />} />

@@ -1,6 +1,6 @@
 import axios, { AxiosError } from 'axios';
 import { IAM_API_BASE } from '@/ENV';
-import type { AccessRequest, InviteInfo, Me, ProjectRef } from '@/api/types';
+import type { AccessRequest, EmbedSession, InviteInfo, Me, ProjectRef } from '@/api/types';
 
 export const http = axios.create({
   baseURL: IAM_API_BASE,
@@ -32,6 +32,8 @@ export interface ApiErrorBody {
   attempts_left?: number;
   locked_until?: string;
   rules?: string[];
+  current_email?: string;
+  email?: string;
 }
 export function errBody(e: unknown): ApiErrorBody {
   return ((e as AxiosError)?.response?.data as ApiErrorBody) || {};
@@ -42,6 +44,8 @@ export function errStatus(e: unknown): number | undefined {
 
 export const api = {
   login: (email: string, password: string) => http.post<Me>('/auth/login', { email, password }).then((r) => r.data),
+  embedSession: (session_id: string, url: string, replace: boolean) =>
+    http.post<EmbedSession>('/auth/embed-session', { session_id, url, replace }).then((r) => r.data),
   logout: () => http.post('/auth/logout').then(() => undefined),
   forgot: (email: string) => http.post('/auth/forgot-password', { email }).then(() => undefined),
   checkReset: (token: string) =>

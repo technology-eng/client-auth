@@ -5,6 +5,7 @@ import AuthShell, { Field, inputCls } from '@/components/AuthShell';
 import { Button } from '@/components/ui/button';
 import { api, errBody } from '@/services/api';
 import { ME_KEY } from '@/lib/auth';
+import { isFramed, tellParent } from '@/lib/embed';
 import { goNext } from '@/lib/next';
 import { formatIstClock } from '@/lib/time';
 
@@ -24,10 +25,15 @@ export default function LoginPage() {
 
   // Already signed in? Skip the form.
   useEffect(() => {
+    if (isFramed) {
+      tellParent({ type: 'session_expired' });
+      return;
+    }
     let live = true;
     api.me().then(
       (me) => {
         if (!live) return;
+        if (me.embed) return setChecking(false);
         qc.setQueryData(ME_KEY, me);
         goNext(next, navigate);
       },
@@ -64,6 +70,13 @@ export default function LoginPage() {
     }
   };
 
+  if (isFramed) {
+    return (
+      <AuthShell title="Session ended">
+        <p className="text-sm text-muted-foreground">Reopen this project from Pulse to continue.</p>
+      </AuthShell>
+    );
+  }
   if (checking) return <div className="p-8 text-sm text-muted-foreground">Loading…</div>;
 
   return (
